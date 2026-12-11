@@ -8,7 +8,7 @@ import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { useLenis } from "lenis/react";
 import { SECTION_PAGES, usePageFlip } from "@/components/page-flip-context";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 const settings = {
   navLinks: [
@@ -92,8 +92,14 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [scrollActive, setScrollActive] = useState("");
   const active = flip ? hrefForPage(flip.page) : scrollActive;
+  const lastToggle = useRef(0);
 
-  const toggleMenu = () => {
+  const toggleMenu = (event?: { preventDefault?: () => void; stopPropagation?: () => void }) => {
+    event?.preventDefault?.();
+    event?.stopPropagation?.();
+    const now = performance.now();
+    if (now - lastToggle.current < 500) return;
+    lastToggle.current = now;
     setIsOpen((open) => !open);
   };
 
@@ -131,7 +137,7 @@ export default function Navbar() {
   }, [flip, syncActive]);
 
   return (
-    <header className="fixed top-4 inset-x-0 z-50 px-4">
+    <header className="fixed top-4 inset-x-0 z-[80] touch-manipulation px-4">
       <nav className="mx-auto flex h-16 max-w-5xl items-center justify-between rounded-full border border-black/10 bg-white px-3 shadow-[0_10px_40px_rgba(10,52,148,0.12)] md:px-4">
         <Link
           href="/"
@@ -171,21 +177,17 @@ export default function Navbar() {
           </Button>
         </div>
 
-        <motion.button
+        <button
           type="button"
           aria-label={isOpen ? "Close menu" : "Open menu"}
           aria-expanded={isOpen}
-          whileTap={{ scale: 0.92 }}
-          transition={{ duration: 0.2 }}
-          className="flex size-11 items-center justify-center lg:hidden cursor-pointer text-black"
-          onClick={(event) => {
-            event.stopPropagation();
-            toggleMenu();
-          }}
+          className="flex size-11 items-center justify-center text-black lg:hidden touch-manipulation"
+          onTouchEnd={toggleMenu}
+          onClick={toggleMenu}
         >
           {!isOpen && <AlignJustify size={20} />}
           {isOpen && <X size={20} />}
-        </motion.button>
+        </button>
       </nav>
 
       <AnimatePresence>
