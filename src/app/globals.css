@@ -3,29 +3,78 @@
 
 @theme {
   --color-background: #ffffff;
-  --color-foreground: #707070;
-  --color-primary: #6ECE9D;
-  --color-secondary: #F8F5ED;
-  --color-accent: #FFDA6E;
+  --color-foreground: #3f4650;
+  --color-primary: #1A6FE8;
+  --color-secondary: #F3F7FC;
+  --color-accent: #38BDF8;
   --color-muted: #F0F0F0;
   --color-border: rgba(0, 0, 0, 0.1);
 
-  --text-base: 18px;
-  --text-link: 16px;
-  --text-header: 64px;
-  --text-title: 28px;
-  --text-hero: 96px;
+  --text-base: 1rem;
+  --text-sm: 0.875rem;
+  --text-lg: 1.125rem;
+  --text-header: clamp(1.625rem, 1rem + 2.2vw, 2.75rem);
+  --text-title: clamp(1.125rem, 1rem + 0.4vw, 1.5rem);
+  --text-hero: clamp(2rem, 1rem + 4.2vw, 3.5rem);
 }
 
 :root {
   color: var(--color-foreground);
   background: var(--color-background);
-  font-size: var(--text-base);
+  font-size: 16px;
   overflow-x: hidden;
   overflow-y: auto;
 }
 
 html {
   scroll-behavior: smooth;
+}
+
+.band-blue {
+  background: linear-gradient(165deg, #2b9bff 0%, #1565e0 46%, #0a3494 100%);
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.band-blue h2 {
+  background-image: none;
+  color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
+}
+
+.band-blue .bg-secondary {
+  color: #5e6770;
+}
+
+.band-blue .MuiButton-containedPrimary {
+  background-color: #ffffff;
+  color: #0a3494;
+}
+
+.band-blue .MuiButton-containedPrimary:hover {
+  background-color: #f4f8ff;
+}
+
+.band-blue .MuiButton-containedPrimary .MuiTouchRipple-child {
+  background-color: #0a3494;
+}
+
+.page-stage {
+  border-radius: 0;
+}
+
+.page-sheet,
+.stf__item {
+  border-radius: 0;
+  overflow: hidden;
+}
+
+.page-sheet > .page-scroll,
+.stf__item > .page-scroll {
+  position: absolute;
+  inset: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-anchor: none;
 }
 

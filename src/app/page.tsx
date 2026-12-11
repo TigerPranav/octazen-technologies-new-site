@@ -1,27 +1,53 @@
-import CTA from "@/sections/cta";
-import FAQ from "@/sections/faq";
-import Features1 from "@/sections/features-1";
-import Features2 from "@/sections/features-2";
-import Features3 from "@/sections/features-3";
-import Features4 from "@/sections/features-4";
+import SiteShell from "@/components/site-shell";
+import Sheet from "@/components/sheet";
+import About from "@/sections/about";
+import Contact from "@/sections/contact";
 import Footer from "@/sections/footer";
 import Hero from "@/sections/hero";
-import Pricing from "@/sections/pricing";
+import Industries from "@/sections/industries";
+import Insights from "@/sections/insights";
+import Services from "@/sections/services";
+import Stats from "@/sections/stats";
+import TechStack from "@/sections/tech-stack";
 import Testimonials from "@/sections/testimonials";
+import Work from "@/sections/work";
 
 export default function HomePage() {
   return (
-    <div className="px-4 xl:px-0 max-w-5xl mx-auto space-y-20 sm:space-y-24 md:space-y-32 lg:space-y-40 scroll-smooth">
-      <Hero />
-      <Features1 />
-      <Features2 />
-      <Features3 />
-      <Features4 />
-      <Testimonials />
-      <Pricing />
-      <FAQ />
-      <CTA />
-      <Footer />
-    </div>
-  )
+    <SiteShell>
+      <Sheet tone="white" hero>
+        <Hero />
+      </Sheet>
+      <Sheet tone="blue">
+        <About />
+      </Sheet>
+      <Sheet tone="white">
+        <Services />
+      </Sheet>
+      <Sheet tone="blue">
+        <TechStack />
+      </Sheet>
+      <Sheet tone="white">
+        <Work />
+      </Sheet>
+      <Sheet tone="blue">
+        <Stats />
+      </Sheet>
+      <Sheet tone="white">
+        <Testimonials />
+      </Sheet>
+      <Sheet tone="blue">
+        <Industries />
+      </Sheet>
+      <Sheet tone="white">
+        <Insights />
+      </Sheet>
+      <Sheet tone="blue">
+        <Contact />
+      </Sheet>
+      <Sheet tone="white">
+        <Footer />
+      </Sheet>
+    </SiteShell>
+  );
 }

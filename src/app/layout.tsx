@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { DM_Sans } from "next/font/google";
 import "./globals.css";
 import LenisProvider from "@/providers/lenis";
+import MuiProvider from "@/providers/mui";
 
 const dmSans = DM_Sans({
   variable: "--font-geist-sans",
@@ -10,8 +11,9 @@ const dmSans = DM_Sans({
 
 
 export const metadata: Metadata = {
-  title: "Next SaaS",
-  description: "Change this"
+  title: "Octazen Technologies LLP",
+  description:
+    "Octazen Technologies LLP builds scalable mobile and web applications, AI-powered solutions, and enterprise software. Innovate. Elevate. Succeed.",
 };
 
 export default function RootLayout({
@@ -22,11 +24,14 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
+        suppressHydrationWarning
         className={`${dmSans.className} antialiased w-full min-h-screen overflow-x-hidden`}
       >
-        <LenisProvider>
-          {children}
-        </LenisProvider>
+        <MuiProvider>
+          <LenisProvider>
+            {children}
+          </LenisProvider>
+        </MuiProvider>
       </body>
     </html>
   );
