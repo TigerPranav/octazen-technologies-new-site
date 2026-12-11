@@ -94,7 +94,7 @@ export default function Navbar() {
   const active = flip ? hrefForPage(flip.page) : scrollActive;
 
   const toggleMenu = () => {
-    setIsOpen(!isOpen);
+    setIsOpen((open) => !open);
   };
 
   const select = (href: string) => {
@@ -174,11 +174,14 @@ export default function Navbar() {
         <motion.button
           type="button"
           aria-label={isOpen ? "Close menu" : "Open menu"}
-          initial={{ scale: 1, y: 0 }}
-          whileTap={{ scale: 0.8 }}
-          transition={{ duration: 0.3 }}
-          className="flex lg:hidden cursor-pointer text-black"
-          onClick={toggleMenu}
+          aria-expanded={isOpen}
+          whileTap={{ scale: 0.92 }}
+          transition={{ duration: 0.2 }}
+          className="flex size-11 items-center justify-center lg:hidden cursor-pointer text-black"
+          onClick={(event) => {
+            event.stopPropagation();
+            toggleMenu();
+          }}
         >
           {!isOpen && <AlignJustify size={20} />}
           {isOpen && <X size={20} />}
@@ -188,11 +191,11 @@ export default function Navbar() {
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ height: 0, opacity: 0, y: -12 }}
-            animate={{ height: "auto", opacity: 1, y: 0 }}
-            exit={{ height: 0, opacity: 0, y: -12 }}
-            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="mx-auto mt-3 max-w-5xl overflow-hidden rounded-3xl border border-black/10 bg-white shadow-[0_10px_40px_rgba(10,52,148,0.12)] lg:hidden"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="relative z-10 mx-auto mt-3 max-w-5xl rounded-3xl border border-black/10 bg-white shadow-[0_10px_40px_rgba(10,52,148,0.12)] lg:hidden"
           >
             <div className="flex flex-col p-6 space-y-6">
               <ul className="flex flex-col items-start gap-2 select-none">

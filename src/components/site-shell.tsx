@@ -131,6 +131,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
     if (reduce) return;
     let wheelDebt = 0;
     let touchStart = 0;
+    let fromHeader = false;
     let gesture: { dir: number; at: number } | null = null;
     const lastTop = new WeakMap<HTMLElement, number>();
 
@@ -160,6 +161,9 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
     const inDialog = (target: EventTarget | null) =>
       target instanceof Element && Boolean(target.closest("[data-project-dialog]"));
 
+    const inHeader = (target: EventTarget | null) =>
+      target instanceof Element && Boolean(target.closest("header"));
+
     const onWheel = (event: WheelEvent) => {
       if (inDialog(event.target)) return;
       if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
@@ -183,14 +187,15 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
     };
 
     const onTouchStart = (event: TouchEvent) => {
-      if (inDialog(event.target)) return;
+      fromHeader = inHeader(event.target);
+      if (inDialog(event.target) || fromHeader) return;
       touchStart = event.changedTouches[0]?.clientY ?? 0;
       const scroller = scrollerOf(event.target);
       if (scroller) lastTop.set(scroller, scroller.scrollTop);
     };
 
     const onTouchMove = (event: TouchEvent) => {
-      if (!phone() || inDialog(event.target)) return;
+      if (!phone() || fromHeader || inDialog(event.target)) return;
       const y = event.touches[0]?.clientY ?? touchStart;
       const delta = touchStart - y;
       if (Math.abs(delta) < 8) return;
@@ -198,6 +203,10 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
     };
 
     const onTouchEnd = (event: TouchEvent) => {
+      if (fromHeader) {
+        fromHeader = false;
+        return;
+      }
       if (inDialog(event.target)) return;
       const end = event.changedTouches[0]?.clientY ?? touchStart;
       const delta = touchStart - end;
