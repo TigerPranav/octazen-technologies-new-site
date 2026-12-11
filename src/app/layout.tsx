@@ -14,6 +14,10 @@ export const metadata: Metadata = {
   title: "Octazen Technologies LLP",
   description:
     "Octazen Technologies LLP builds scalable mobile and web applications, AI-powered solutions, and enterprise software. Innovate. Elevate. Succeed.",
+  icons: {
+    icon: "/octazen-icon.png",
+    apple: "/octazen-icon.png",
+  },
 };
 
 export default function RootLayout({

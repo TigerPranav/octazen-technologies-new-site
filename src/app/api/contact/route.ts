@@ -1,7 +1,11 @@
 import nodemailer from "nodemailer";
 import { NextResponse } from "next/server";
 
-const TO = process.env.CONTACT_TO || "contact@octazentechnologies.com";
+const INBOX = "contact@octazentechnologies.com";
+
+function skipMail() {
+  return process.env.EMAIL_SKIP === "true";
+}
 
 function field(value: unknown, max: number) {
   return String(value ?? "").replace(/\s+/g, " ").trim().slice(0, max);
@@ -31,9 +35,16 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Please complete the required fields." }, { status: 400 });
   }
 
-  const host = process.env.SMTP_HOST;
-  const user = process.env.SMTP_USER;
-  const pass = process.env.SMTP_PASS;
+  if (skipMail()) {
+    return NextResponse.json(
+      { error: "Email is turned off right now. Please write to us directly." },
+      { status: 503 },
+    );
+  }
+
+  const host = process.env.EMAIL_HOST;
+  const user = process.env.EMAIL_USER;
+  const pass = process.env.EMAIL_PASS;
   if (!host || !user || !pass) {
     return NextResponse.json(
       { error: "Email is not configured yet. Please write to us directly." },
@@ -41,7 +52,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const port = Number(process.env.SMTP_PORT || 587);
+  const port = Number(process.env.EMAIL_PORT || 587);
   const transporter = nodemailer.createTransport({
     host,
     port,
@@ -61,8 +72,8 @@ export async function POST(request: Request) {
 
   try {
     await transporter.sendMail({
-      from: process.env.SMTP_FROM || user,
-      to: TO,
+      from: process.env.EMAIL_FROM || user,
+      to: process.env.CONTACT_TO || user || INBOX,
       replyTo: email,
       subject: `Website enquiry: ${subject}`,
       text: lines.join("\n"),
