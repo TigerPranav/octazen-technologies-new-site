@@ -41,6 +41,7 @@ const technologies: {
   { name: "Firebase", icon: icon("firebase/firebase-plain.svg"), category: "Database" },
   { name: "Azure", icon: icon("azure/azure-original.svg"), category: "Cloud" },
   { name: "AWS", icon: icon("amazonwebservices/amazonwebservices-original.svg"), category: "Cloud" },
+  { name: "GCP", icon: icon("googlecloud/googlecloud-original.svg"), category: "Cloud" },
   { name: "Docker", icon: icon("docker/docker-original.svg"), category: "DevOps" },
   { name: "Figma", icon: icon("figma/figma-original.svg"), category: "Tools" },
   { name: "Vite", icon: icon("vitejs/vitejs-original.svg"), category: "Tools" },
@@ -71,8 +72,9 @@ export default function TechStack() {
       </SlideEffect>
 
       <SlideEffect className="px-2 sm:px-10 md:px-0 w-full md:max-w-3/4 mx-auto text-base md:text-lg">
-        We work with 20 technologies across frontend, backend, mobile, cloud,
-        and AI, and we pick the right tool for each problem.
+        With expertise across more than 20 technologies spanning frontend,
+        backend, mobile, cloud and AI, we always choose the right tool for the
+        job.
       </SlideEffect>
 
       <div className="flex flex-wrap justify-center gap-2">

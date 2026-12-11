@@ -38,12 +38,30 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
+    if (reduce) return;
+    document.documentElement.classList.add("flip-lock");
+    return () => document.documentElement.classList.remove("flip-lock");
+  }, [reduce]);
+
+  useEffect(() => {
     const node = stage.current;
     if (!node || reduce) return;
-    const measure = () => setBox({ w: node.clientWidth, h: node.clientHeight });
+    const measure = () => {
+      const w = node.clientWidth;
+      const h = node.clientHeight;
+      if (w < 1 || h < 1) return;
+      setBox((current) => (current && current.w === w && current.h === h ? current : { w, h }));
+    };
     measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(node);
+    window.visualViewport?.addEventListener("resize", measure);
     window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
+    return () => {
+      observer.disconnect();
+      window.visualViewport?.removeEventListener("resize", measure);
+      window.removeEventListener("resize", measure);
+    };
   }, [reduce]);
 
   const remember = useCallback((index: number) => {
@@ -113,6 +131,8 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
     if (reduce) return;
     let wheelDebt = 0;
     let touchStart = 0;
+    let gesture: { dir: number; at: number } | null = null;
+    const lastTop = new WeakMap<HTMLElement, number>();
 
     const scrollerOf = (target: EventTarget | null) =>
       target instanceof Element ? (target.closest(".page-scroll") as HTMLElement | null) : null;
@@ -156,28 +176,63 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
       flipBy(direction);
     };
 
+    const phone = () => window.matchMedia("(max-width: 767px)").matches;
+
+    const noteGesture = (dir: number) => {
+      gesture = { dir, at: performance.now() };
+    };
+
     const onTouchStart = (event: TouchEvent) => {
       if (inDialog(event.target)) return;
       touchStart = event.changedTouches[0]?.clientY ?? 0;
+      const scroller = scrollerOf(event.target);
+      if (scroller) lastTop.set(scroller, scroller.scrollTop);
+    };
+
+    const onTouchMove = (event: TouchEvent) => {
+      if (!phone() || inDialog(event.target)) return;
+      const y = event.touches[0]?.clientY ?? touchStart;
+      const delta = touchStart - y;
+      if (Math.abs(delta) < 8) return;
+      noteGesture(delta > 0 ? 1 : -1);
     };
 
     const onTouchEnd = (event: TouchEvent) => {
       if (inDialog(event.target)) return;
       const end = event.changedTouches[0]?.clientY ?? touchStart;
       const delta = touchStart - end;
-      if (Math.abs(delta) < 48) return;
+      if (Math.abs(delta) < 24) return;
       const scroller = scrollerOf(event.target);
       if (!atEnd(scroller, delta)) return;
       flipBy(delta > 0 ? 1 : -1);
     };
 
+    const onScroll = (event: Event) => {
+      if (!phone() || inDialog(event.target)) return;
+      const el = event.target;
+      if (!(el instanceof HTMLElement) || !el.classList.contains("page-scroll")) return;
+      if (el.scrollHeight <= el.clientHeight + 2) return;
+      const previous = lastTop.get(el) ?? el.scrollTop;
+      const delta = el.scrollTop - previous;
+      lastTop.set(el, el.scrollTop);
+      if (!gesture || performance.now() - gesture.at > 900 || Math.abs(delta) < 0.5) return;
+      const nearBottom = el.scrollTop + el.clientHeight >= el.scrollHeight - 16;
+      const nearTop = el.scrollTop <= 8;
+      if (gesture.dir > 0 && nearBottom) flipBy(1);
+      else if (gesture.dir < 0 && nearTop) flipBy(-1);
+    };
+
     window.addEventListener("wheel", onWheel, { passive: false, capture: true });
     window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: true });
     window.addEventListener("touchend", onTouchEnd);
+    window.addEventListener("scroll", onScroll, true);
     return () => {
       window.removeEventListener("wheel", onWheel, true);
       window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
       window.removeEventListener("touchend", onTouchEnd);
+      window.removeEventListener("scroll", onScroll, true);
     };
   }, [reduce, box]);
 
@@ -208,7 +263,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
   return (
     <PageFlipProvider value={{ page, goTo }}>
       <Navbar />
-      <div ref={stage} className="page-stage h-dvh w-full overflow-hidden bg-white">
+      <div ref={stage} className="page-stage fixed inset-0 z-0 overflow-hidden bg-white">
         {box && (
           <HTMLFlipBook
             key={`${box.w}x${box.h}`}

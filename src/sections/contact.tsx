@@ -205,13 +205,13 @@ export default function Contact() {
             <MapPin className="text-primary shrink-0" />
             <span>
               <span className="block text-sm text-foreground">Location</span>
-              RSN-10732 PIKI
+              2nd Floor, Shrisathi tower
               <br />
-              PLOT-NO-35 OFFIC NO-4
+              saneguruji vasahat, RADHANAGRI ROD
               <br />
-              KARVIR KOLHAPUR (M Corp.)
+              Saneguruji, Radhanagari Rd
               <br />
-              410012
+              Kolhapur, Maharashtra 416011
             </span>
           </div>
         </div>

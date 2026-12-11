@@ -4,15 +4,15 @@ import Badge from "@/components/badge";
 import Card from "@/components/card";
 import SlideEffect from "@/components/slide-effect";
 
-const metrics = [
-  { value: "1+", label: "Years of Experience" },
+const metrics: { value: string; label: string; date?: boolean }[] = [
+  { value: "21 July 2025", label: "Founded", date: true },
   { value: "5", label: "Projects Delivered" },
   { value: "5", label: "Happy Clients" },
-  { value: "20", label: "Technologies Used" },
+  { value: "21", label: "Technologies Used" },
 ];
 
 const highlights = [
-  "1+ years of experience in delivery and project leadership",
+  "Founded on 21 July 2025",
   "Agile approach with a client-first mindset",
   "Clear communication with milestone-based reporting",
   "Timely MVP delivery, with room to expand later",
@@ -36,10 +36,23 @@ export default function Stats() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {metrics.map((metric) => (
           <div key={metric.label} className="rounded-2xl bg-secondary px-4 py-6">
-            <p className="text-3xl font-medium text-black md:text-4xl">
-              {metric.value}
-            </p>
-            <p className="mt-2 text-sm md:text-base">{metric.label}</p>
+            {metric.date ? (
+              <>
+                <p className="text-xs font-medium uppercase tracking-[0.16em] text-primary">
+                  {metric.label}
+                </p>
+                <p className="mt-2 text-2xl font-medium leading-tight text-black md:text-3xl">
+                  {metric.value}
+                </p>
+              </>
+            ) : (
+              <>
+                <p className="text-3xl font-medium text-black md:text-4xl">
+                  {metric.value}
+                </p>
+                <p className="mt-2 text-sm md:text-base">{metric.label}</p>
+              </>
+            )}
           </div>
         ))}
       </div>

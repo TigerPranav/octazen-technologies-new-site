@@ -6,22 +6,22 @@ import SlideEffect from "@/components/slide-effect";
 
 const values = [
   {
-    title: "Client-focused design",
+    title: "Client-Focused Design",
     description:
       "Every solution is built around your business goals and your users' needs.",
   },
   {
-    title: "Agile, flexible delivery",
+    title: "Agile, Flexible Delivery",
     description:
       "We build in short cycles and use regular feedback to deliver on time and on budget.",
   },
   {
-    title: "Scalable architecture",
+    title: "Scalable Architecture",
     description:
-      "Your product can grow with your business, from first MVP to enterprise scale.",
+      "Your product can grow with your business, from first MVP to Enterprise scale.",
   },
   {
-    title: "Quality first",
+    title: "Quality First",
     description:
       "Thorough testing and code reviews keep the software reliable and ready for production.",
   },
@@ -52,10 +52,10 @@ export default function About() {
       </SlideEffect>
 
       <SlideEffect className="px-2 sm:px-10 md:px-0 w-full md:max-w-3/4 mx-auto text-base md:text-lg">
-        Octazen is an IT company that focuses on custom mobile and web app
-        development. It was founded by experienced industry professionals. We
-        build products that are easy to use, centered on the user, and ready
-        to scale.
+        Founded by seasoned industry professionals, Octazen is an IT company
+        specializing in custom mobile and web app development alongside
+        AI-powered solutions. We build intuitive, user-centric products
+        designed to scale with your business.
       </SlideEffect>
 
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 text-start">

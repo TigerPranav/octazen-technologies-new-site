@@ -8,9 +8,9 @@ const settings = {
   eyebrow: "Innovate. Elevate. Succeed.",
   headline: "Mobile, Web, and AI Products for Growing Businesses",
   subheadline:
-    "Octazen Technologies LLP designs and builds scalable mobile and web apps, AI-powered solutions, and enterprise software.",
+    "Octazen Technologies LLP designs and builds scalable Mobile and Web Apps, AI-powered Solutions, and Enterprise Software.",
   proof:
-    "Recent work includes a healthcare platform, a college site, courier software, construction oversight, and a fiduciary app.",
+    "Recent work includes a Healthcare Platform, an AI-ChatBot, Courier Software, Construction Oversight, and a Fiduciary App.",
   mainCTA: {
     content: "Start Your Project",
     href: "#contact",

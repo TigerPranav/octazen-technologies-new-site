@@ -16,24 +16,28 @@ const FollowCursor = ({
 }: FollowCursorProps) => {
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const [isVisible, setIsVisible] = useState(false);
-  const [reduceMotion, setReduceMotion] = useState(false);
+  const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => setReduceMotion(media.matches);
+    const motionMedia = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const touchMedia = window.matchMedia(
+      "(hover: none), (pointer: coarse), (max-width: 767px)",
+    );
+    const sync = () => setEnabled(!motionMedia.matches && !touchMedia.matches);
     sync();
-    media.addEventListener("change", sync);
-    return () => media.removeEventListener("change", sync);
+    motionMedia.addEventListener("change", sync);
+    touchMedia.addEventListener("change", sync);
+    return () => {
+      motionMedia.removeEventListener("change", sync);
+      touchMedia.removeEventListener("change", sync);
+    };
   }, []);
 
   useEffect(() => {
-    if (reduceMotion) return;
+    if (!enabled) return;
     const updateMousePosition = (e: MouseEvent) => {
       setPosition({ x: e.clientX, y: e.clientY });
-
-      if (!isVisible) {
-        setIsVisible(true);
-      }
+      setIsVisible(true);
     };
 
     window.addEventListener("mousemove", updateMousePosition);
@@ -41,7 +45,9 @@ const FollowCursor = ({
     return () => {
       window.removeEventListener("mousemove", updateMousePosition);
     };
-  }, [isVisible]);
+  }, [enabled]);
+
+  if (!enabled) return null;
 
   return (
     <motion.div

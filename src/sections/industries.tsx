@@ -10,7 +10,7 @@ const industries = [
     focus: "HIPAA-compliant apps for clinics and healthcare providers.",
   },
   {
-    title: "Finance and fintech",
+    title: "Finance and Fintech",
     focus: "Secure fintech and banking solutions.",
   },
   {

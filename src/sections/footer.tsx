@@ -79,13 +79,13 @@ export default function Footer() {
             +91 989 098 3532
           </a>
           <p>
-            RSN-10732 PIKI
+            2nd Floor, Shrisathi tower
             <br />
-            PLOT-NO-35 OFFIC NO-4
+            saneguruji vasahat, RADHANAGRI ROD
             <br />
-            KARVIR KOLHAPUR (M Corp.)
+            Saneguruji, Radhanagari Rd
             <br />
-            410012
+            Kolhapur, Maharashtra 416011
           </p>
         </div>
       </div>
